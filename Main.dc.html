@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Clínica Bank</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+/* Layout: editorial, arco como forma-assinatura. Ouro só em linhas e brilhos, rosé como luz, grafite como contraste. */
+:root{
+  --petala:#D8A39D; --suave:#F3D8D3; --perola:#FBF9F7;
+  --champ:#C5A06E; --luz:#E2C799; --grafite:#4A4341;
+  --ink:#33292A; --rose-ink:#8F5E5A; --gold-ink:#9C7340; --soft-text:#5B5250;
+  --display:'Cormorant Garamond','Cormorant',Georgia,serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+}
+body{margin:0;background:#FBF9F7;color:#4A4341;font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+
+/* Header */
+.top{position:sticky;top:0;z-index:30;background:rgba(251,249,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(197,160,110,.28)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand small{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#8F5E5A;font-weight:400;margin-bottom:3px}
+.brand b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:34px;letter-spacing:.08em;color:#4A4341}
+.nav{display:flex;gap:34px}
+.nav a{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;color:#4A4341;position:relative;padding-block:8px}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:#C5A06E;transition:right .35s ease}
+.nav a:hover::after{right:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:15px 30px;border-radius:999px;border:0;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#33292A;background:linear-gradient(120deg,#E2C799 0%,#C5A06E 50%,#E2C799 100%);background-size:220% 100%;background-position:0 0;box-shadow:0 10px 26px -12px rgba(156,115,64,.7);transition:background-position .6s ease,transform .3s ease,box-shadow .3s ease}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(156,115,64,.8)}
+.btn:focus-visible,.chip:focus-visible,.tabbtn:focus-visible,.input:focus-visible{outline:2px solid #9C7340;outline-offset:3px}
+.btn.ghost{background:transparent;box-shadow:none;border:1px solid #C5A06E;color:#4A4341}
+.btn.ghost:hover{background:rgba(226,199,153,.28);transform:translateY(-2px)}
+.btn.sm{min-height:44px;padding:12px 22px;font-size:11.5px}
+
+/* Type */
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:400;color:#8F5E5A}
+.eyebrow::before{content:"";width:38px;height:1px;background:#C5A06E}
+.h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(52px,7.2vw,100px);line-height:.98;letter-spacing:-.012em;color:#4A4341;margin:0;text-wrap:balance}
+.h1 em{font-style:italic;font-weight:400;background:linear-gradient(100deg,#9C7340 0%,#B58A52 45%,#9C7340 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease-in-out infinite alternate}
+.h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(38px,4.6vw,62px);line-height:1.04;letter-spacing:-.01em;margin:0;color:#4A4341;text-wrap:balance}
+.h2 em{font-style:italic;font-weight:400;color:#8F5E5A}
+.lead{font-size:18px;line-height:1.75;color:#5B5250;margin:0;max-width:30em}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(165deg,#F3D8D3 0%,#FBF9F7 52%,#F3D8D3 130%)}
+.hero::before{content:"";position:absolute;inset:0;background:url('./assets/94eab9402fe336c75033340ed84f8cf7.png') center/420px repeat;opacity:.34;pointer-events:none}
+.hero-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:56px 64px;padding-block:72px 104px}
+.hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:30px;align-items:flex-start}
+.hero-visual{flex:1 1 380px;min-width:0;display:flex;justify-content:center}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.mini{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:6px}
+.mini span{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#5B5250;font-weight:400}
+
+.archwrap{position:relative;width:min(100%,430px);aspect-ratio:4/5}
+.ring{position:absolute;inset:0;transform:translate(20px,-16px);border:1px solid #C5A06E;border-radius:999px 999px 30px 30px}
+.ring.two{transform:translate(-14px,14px);border-color:rgba(216,163,157,.9)}
+.arch{position:relative;width:100%;height:100%;object-fit:cover;object-position:35% 40%;border-radius:999px 999px 30px 30px;box-shadow:0 40px 70px -28px rgba(143,94,90,.5);display:block;max-width:100%}
+.glass{position:absolute;left:-30px;bottom:56px;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:18px;background:rgba(251,249,247,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(197,160,110,.45);box-shadow:0 20px 40px -22px rgba(74,67,65,.4);font-size:13px;letter-spacing:.06em;color:#4A4341;font-weight:400;animation:float 7s ease-in-out infinite}
+.glass b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:21px;letter-spacing:0;color:#8F5E5A}
+.spark{position:absolute;pointer-events:none;color:#C5A06E}
+.s1{top:8%;right:6%;width:34px;animation:twinkle 4.5s ease-in-out infinite}
+.s2{bottom:12%;right:-10px;width:20px;animation:twinkle 5.5s ease-in-out infinite .8s}
+.s3{top:44%;left:-6px;width:16px;animation:twinkle 6s ease-in-out infinite 1.6s}
+.hspark{position:absolute;color:#C5A06E;pointer-events:none}
+
+.rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.2s}.d3{animation-delay:.35s}.d4{animation-delay:.5s}.d5{animation-delay:.65s}
+
+/* Marquee */
+.marq{background:#4A4341;overflow:hidden;padding-block:20px;border-block:1px solid rgba(226,199,153,.4)}
+.track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.grp{display:flex;align-items:center;gap:44px;padding-right:44px}
+.grp span{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:28px;color:#E2C799;white-space:nowrap;letter-spacing:.04em}
+.grp svg{width:16px;height:16px;color:#C5A06E;flex:none}
+
+/* Sections */
+.sec{padding-block:clamp(72px,9vw,128px)}
+.sechead{display:flex;flex-direction:column;gap:20px;align-items:flex-start;margin-bottom:56px}
+.sechead.c{align-items:center;text-align:center}
+
+/* Pillars */
+.pillars{display:flex;flex-wrap:wrap}
+.pillar{flex:1 1 230px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:12px 28px;border-left:1px solid rgba(197,160,110,.4)}
+.pillar:first-child{border-left:0}
+.ico{width:84px;height:84px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(197,160,110,.7);color:#9C7340;transition:transform .5s ease,background .4s ease,color .4s ease}
+.ico svg{width:44px;height:44px}
+.pillar:hover .ico{transform:translateY(-6px) rotate(-6deg);background:linear-gradient(135deg,#F3D8D3,#E2C799);color:#4A4341}
+.pillar h3{margin:6px 0 0;font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#4A4341;line-height:1.6}
+.pillar p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;line-height:1.35;color:#5B5250}
+
+/* Treatments */
+.soft{background:linear-gradient(180deg,#FBF9F7 0%,#F3D8D3 160%)}
+.treat{display:flex;flex-wrap:wrap;gap:40px 72px;align-items:stretch}
+.tabs{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tabbtn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:12px 4px;background:transparent;border:0;border-bottom:1px solid rgba(197,160,110,.4);font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(32px,3.6vw,46px);color:#8A7C79;text-align:left;transition:color .3s ease,padding .35s ease}
+.tabbtn svg{width:22px;height:22px;opacity:0;transform:translateX(-10px);transition:all .35s ease;color:#C5A06E;flex:none}
+.tabbtn:hover{color:#4A4341;padding-left:12px}
+.tabbtn.on{color:#4A4341;font-style:italic;font-weight:400;padding-left:12px;border-bottom-color:#C5A06E}
+.tabbtn.on svg{opacity:1;transform:none}
+.panel{position:relative;flex:1.2 1 400px;min-width:0;overflow:hidden;border-radius:30px 30px 30px 30px;background:#FBF9F7;border:1px solid rgba(197,160,110,.45);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:22px;box-shadow:0 40px 70px -40px rgba(143,94,90,.45)}
+.panel::before{content:"";position:absolute;inset:0;background:url('./assets/94eab9402fe336c75033340ed84f8cf7.png') right top/300px repeat;opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(200deg,#000 0%,transparent 60%);mask-image:linear-gradient(200deg,#000 0%,transparent 60%)}
+.panel>*{position:relative}
+.ptitle{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.1;margin:0;color:#4A4341;animation:fade .6s ease}
+.ptext{margin:0;font-size:17px;line-height:1.7;color:#5B5250;max-width:28em;animation:fade .7s ease}
+.tags{display:flex;flex-wrap:wrap;gap:10px;animation:fade .8s ease}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#F3D8D3;color:#6E4744;font-size:13px;letter-spacing:.06em;font-weight:400}
+.tag svg{width:11px;height:11px;color:#9C7340;flex:none}
+
+/* Space */
+.gal{display:flex;flex-wrap:wrap;gap:20px}
+.shot{position:relative;overflow:hidden;border-radius:26px;min-width:0;height:clamp(260px,34vw,440px)}
+.shot.w{flex:1.7 1 420px}
+.shot.n{flex:1 1 280px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.06)}
+.cap{position:absolute;left:18px;bottom:18px;padding:9px 16px;border-radius:999px;background:rgba(251,249,247,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#4A4341;font-weight:400}
+.quote{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:64px;text-align:center}
+.quote i{flex:0 1 120px;height:1px;background:#C5A06E}
+.quote p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(28px,3.6vw,46px);color:#8F5E5A}
+
+/* Journey */
+.jr{display:flex;flex-wrap:wrap;gap:24px;position:relative}
+.step{flex:1 1 280px;min-width:0;background:#FBF9F7;border-radius:28px 28px 28px 28px;border:1px solid rgba(197,160,110,.4);padding:36px 32px 38px;display:flex;flex-direction:column;gap:14px;transition:transform .4s ease,box-shadow .4s ease}
+.step:hover{transform:translateY(-8px);box-shadow:0 34px 50px -34px rgba(143,94,90,.55)}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E2C799,#C5A06E);color:#33292A;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500}
+.step h3{margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:30px;color:#4A4341;line-height:1.1}
+.step p{margin:0;font-size:16.5px;line-height:1.7;color:#5B5250}
+
+/* Booking */
+.book{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 12% 10%,rgba(197,160,110,.28),transparent 60%),radial-gradient(700px 480px at 95% 95%,rgba(216,163,157,.28),transparent 60%),#4A4341;color:#FBF9F7}
+.book-in{display:flex;flex-wrap:wrap;gap:56px 80px;align-items:center}
+.book-copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+.book .h2{color:#FBF9F7}
+.book .h2 em{color:#E2C799}
+.book .eyebrow{color:#E2C799}
+.book .lead{color:#E9DEDA}
+.form{flex:1.1 1 400px;min-width:0;background:#FBF9F7;color:#4A4341;border-radius:30px;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:18px;box-shadow:0 50px 80px -40px rgba(0,0,0,.6)}
+.lbl{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8F5E5A}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid #D8A39D;background:transparent;color:#4A4341;font-size:14.5px;font-weight:400;letter-spacing:.03em;transition:all .3s ease}
+.chip:hover{background:#F3D8D3}
+.chip.on{background:linear-gradient(120deg,#E2C799,#C5A06E);border-color:#C5A06E;color:#33292A;font-weight:500;box-shadow:0 8px 18px -10px rgba(156,115,64,.8)}
+.input{width:100%;min-height:52px;padding:14px 18px;border-radius:16px;border:1px solid #D8A39D;background:#fff;font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-size:16px;color:#4A4341}
+.input::placeholder{color:#8A7C79}
+.fine{margin:0;font-size:13.5px;color:#5B5250;line-height:1.6}
+.fine b{font-weight:500;color:#4A4341}
+
+/* Footer */
+.foot{background:linear-gradient(180deg,#F3D8D3,#FBF9F7 160%);padding-block:72px 40px}
+.foot-in{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;justify-content:space-between}
+.seal{width:132px;height:132px;border-radius:50%;object-fit:cover;border:1px solid #C5A06E;box-shadow:0 20px 40px -24px rgba(143,94,90,.7);max-width:100%}
+.fcol{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fcol h4{margin:0 0 4px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:#8F5E5A}
+.fcol p{margin:0;font-size:16px;line-height:1.6;color:#4A4341}
+.copy{margin-top:48px;padding-top:24px;border-top:1px solid rgba(197,160,110,.5);font-size:12.5px;letter-spacing:.12em;color:#5B5250;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+@keyframes shimmer{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .pillar{border-left:0;border-top:1px solid rgba(197,160,110,.4);padding-block:28px}
+  .pillar:first-child{border-top:0}
+  .glass{left:8px;bottom:28px}
+  .ring{transform:translate(10px,-10px)}
+  .ring.two{transform:translate(-8px,8px)}
+  .hero-in{padding-block:48px 72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise{opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</helmet>
+
+<div class="page">
+
+<!-- Header -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#topo" aria-label="Clínica Bank, início">
+      <small>Clínica</small>
+      <b>BANK</b>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#espaco">Espaço</a>
+      <a href="#jornada">Jornada</a>
+    </nav>
+    <a class="btn sm" href="#agendar">Agendar avaliação</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="topo">
+  <svg class="hspark" style="top:12%;left:46%;width:26px;animation:twinkle 5s ease-in-out infinite" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+  <svg class="hspark" style="bottom:14%;left:6%;width:18px;animation:twinkle 6s ease-in-out infinite 1.2s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow rise d1">Estética avançada</span>
+      <h1 class="h1 rise d2">Beleza com <em>equilíbrio.</em></h1>
+      <p class="lead rise d3">Cuidado personalizado e resultados reais, em um espaço pensado para você se sentir bem.</p>
+      <div class="actions rise d4">
+        <a class="btn" href="#agendar">Agendar avaliação</a>
+        <a class="btn ghost" href="#tratamentos">Conhecer tratamentos</a>
+      </div>
+      <div class="mini rise d5">
+        <span><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="color:#C5A06E"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>Atendimento exclusivo</span>
+        <span><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="color:#C5A06E"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>Plano sob medida</span>
+      </div>
+    </div>
+    <div class="hero-visual rise d3">
+      <div class="archwrap">
+        <div class="ring two"></div>
+        <div class="ring"></div>
+        <img class="arch" src="./assets/2b8d7784018924a9a027a5944bf6b08c.png" alt="Mulher de olhos fechados com a pele luminosa, sorrindo">
+        <div class="glass">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="color:#C5A06E;flex:none"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+          <span>Sua beleza,<b>nossa prioridade.</b></span>
+        </div>
+        <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+        <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+        <svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marq" aria-hidden="true">
+  <div class="track">
+    <div class="grp">
+      <span>Cuidado</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Beleza</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Bem-estar</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Cuidado</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Beleza</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Bem-estar</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+    </div>
+    <div class="grp">
+      <span>Cuidado</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Beleza</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Bem-estar</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Cuidado</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Beleza</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+      <span>Bem-estar</span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+    </div>
+  </div>
+</div>
+
+<!-- Diferenciais -->
+<section class="sec" id="diferenciais">
+  <div class="wrap">
+    <div class="sechead c">
+      <span class="eyebrow">Nossos valores</span>
+      <h2 class="h2">O que torna a Bank <em>diferente</em></h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 48C23 42 19 32 21 22 27 26 31 32 32 40 33 32 37 26 43 22 45 32 41 42 32 48Z"></path><path d="M32 48C20 48 12 42 10 34 18 33 27 37 32 48Z"></path><path d="M32 48C44 48 52 42 54 34 46 33 37 37 32 48Z"></path><path d="M32 48V54"></path></svg></div>
+        <h3>Beleza com<br>equilíbrio</h3>
+        <p>Realce natural, sem exageros.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22L24 14H40L46 22 32 48Z"></path><path d="M18 22H46"></path><path d="M24 14L28 22 32 14 36 22 40 14"></path><path d="M28 22L32 48 36 22"></path></svg></div>
+        <h3>Autoestima<br>em alta</h3>
+        <p>Você se vendo melhor, por inteiro.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 28C22 18 28 12 35 12 42 12 46 18 46 26 46 34 42 42 34 46 27 49 22 44 22 36Z"></path><path d="M28 28Q30 30 33 28"></path><path d="M38 28Q40 30 42 28"></path><path d="M30 38Q34 41 38 38"></path><path d="M50 16V24M46 20H54"></path></svg></div>
+        <h3>Cuidado<br>personalizado</h3>
+        <p>Cada plano começa por você.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 50C13 37 15 20 26 20 30 20 32 24 32 24 32 24 34 20 38 20 49 20 51 37 32 50Z"></path><path d="M22 34C26 30 30 36 34 34 38 32 40 36 42 34"></path></svg></div>
+        <h3>Resultados<br>reais</h3>
+        <p>Evolução que dá para sentir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tratamentos -->
+<section class="sec soft" id="tratamentos">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow">Tratamentos</span>
+      <h2 class="h2">Cuidados feitos <em>para o seu momento</em></h2>
+    </div>
+    <div class="treat">
+      <div class="tabs" role="tablist" aria-label="Tratamentos">
+        <sc-for list="{{ tabList }}" as="t" hint-placeholder-count="4">
+          <button class="tabbtn {{ t.on }}" type="button" role="tab" onClick="{{ t.pick }}">
+            <span>{{ t.label }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M14 6L20 12 14 18"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+      <div class="panel" role="tabpanel">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="color:#C5A06E"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>
+        <h3 class="ptitle" key="{{ active.label }}">{{ active.title }}</h3>
+        <p class="ptext">{{ active.text }}</p>
+        <div class="tags">
+          <sc-for list="{{ active.items }}" as="it" hint-placeholder-count="3">
+            <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"></path></svg>{{ it.t }}</span>
+          </sc-for>
+        </div>
+        <div><a class="btn sm" href="#agendar">Quero saber mais</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Espaço -->
+<section class="sec" id="espaco">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow">O espaço</span>
+      <h2 class="h2">Um lugar para <em>desacelerar</em></h2>
+    </div>
+    <div class="gal">
+      <figure class="shot w" style="margin:0">
+        <img src="./assets/6a2a3ca313bc8ff292c60c213cd12137.png" alt="Sala de cuidado em tons rosé, com orquídeas e maca confortável">
+        <figcaption class="cap">Sala de cuidado</figcaption>
+      </figure>
+      <figure class="shot n" style="margin:0">
+        <img src="./assets/df8cc833fd7e923be866869a8fbf15c4.png" alt="Recepção da clínica com balcão de mármore e iluminação suave">
+        <figcaption class="cap">Recepção</figcaption>
+      </figure>
+    </div>
+    <div class="quote">
+      <i></i>
+      <p>Sua beleza, nossa prioridade.</p>
+      <i></i>
+    </div>
+  </div>
+</section>
+
+<!-- Jornada -->
+<section class="sec soft" id="jornada">
+  <div class="wrap">
+    <div class="sechead c">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="h2">Do primeiro contato ao <em>resultado</em></h2>
+    </div>
+    <div class="jr">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Avaliação</h3>
+        <p>Conversamos sobre o que você deseja e analisamos o que faz sentido para você.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Plano sob medida</h3>
+        <p>Desenhamos um cuidado individual, com calma e total transparência.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Cuidado contínuo</h3>
+        <p>Acompanhamos sua evolução para manter o equilíbrio ao longo do tempo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agendar -->
+<section class="sec book" id="agendar">
+  <div class="wrap book-in">
+    <div class="book-copy">
+      <span class="eyebrow">Agendamento</span>
+      <h2 class="h2">Reserve seu <em>momento</em></h2>
+      <p class="lead">Escolha o que procura e continue pelo WhatsApp. Leva menos de um minuto.</p>
+    </div>
+    <div class="form">
+      <div class="lbl">O que você procura?</div>
+      <div class="chips">
+        <sc-for list="{{ interests }}" as="c" hint-placeholder-count="5">
+          <button class="chip {{ c.on }}" type="button" onClick="{{ c.pick }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div class="lbl">Melhor período</div>
+      <div class="chips">
+        <sc-for list="{{ periods }}" as="p" hint-placeholder-count="3">
+          <button class="chip {{ p.on }}" type="button" onClick="{{ p.pick }}">{{ p.label }}</button>
+        </sc-for>
+      </div>
+      <label class="lbl" for="nome">Seu nome</label>
+      <input id="nome" class="input" type="text" placeholder="Como podemos te chamar?" value="{{ name }}" onChange="{{ setName }}">
+      <a class="btn" href="{{ waHref }}" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+      <p class="fine">Sua escolha: <b>{{ summary }}</b>. Você confirma o horário direto com nossa equipe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <img class="seal" src="./assets/c31ad6ca2ecf133006d7d272f10e4fec.png" alt="Selo Clínica Bank, estética avançada">
+      <div class="fcol">
+        <h4>Endereço</h4>
+        <p>[ENDEREÇO DA CLÍNICA]<br>[CIDADE · UF]</p>
+      </div>
+      <div class="fcol">
+        <h4>Horários</h4>
+        <p>[DIAS E HORÁRIOS DE ATENDIMENTO]</p>
+      </div>
+      <div class="fcol">
+        <h4>Contato</h4>
+        <p>WhatsApp [SEU WHATSAPP]<br>Instagram [@SEU_INSTAGRAM]</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Clínica Bank · Estética avançada</span>
+      <span>Cuidado · Beleza · Bem-estar</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0, interest: 'Facial', period: 'Manhã', name: '' };
+  }
+  renderVals() {
+    const tabs = [
+      { label: 'Facial', title: 'Pele luminosa, com naturalidade.', text: 'Protocolos que renovam e iluminam, respeitando a sua pele e os seus traços.', items: ['Renovação', 'Luminosidade', 'Rejuvenescimento'] },
+      { label: 'Corporal', title: 'Contorno e leveza para o corpo.', text: 'Cuidados que modelam, firmam e devolvem a sensação de bem-estar.', items: ['Modelagem', 'Firmeza', 'Drenagem'] },
+      { label: 'Harmonização', title: 'Realce sutil, sem perder você.', text: 'Planejamento individual para valorizar o que você tem de mais bonito.', items: ['Avaliação facial', 'Plano individual', 'Resultado natural'] },
+      { label: 'Bem-estar', title: 'Uma pausa só sua.', text: 'Rituais de relaxamento para cuidar da pele e da mente, sem pressa.', items: ['Relaxamento', 'Ritual de cuidado', 'Equilíbrio'] }
+    ];
+    const t = this.state.tab;
+    const tabList = tabs.map((x, i) => ({
+      label: x.label,
+      on: i === t ? 'on' : '',
+      pick: () => this.setState({ tab: i })
+    }));
+    const a = tabs[t];
+    const active = { label: a.label, title: a.title, text: a.text, items: a.items.map((s) => ({ t: s })) };
+
+    const interests = ['Facial', 'Corporal', 'Harmonização', 'Bem-estar', 'Ainda não sei'].map((l) => ({
+      label: l,
+      on: l === this.state.interest ? 'on' : '',
+      pick: () => this.setState({ interest: l })
+    }));
+    const periods = ['Manhã', 'Tarde', 'Noite'].map((l) => ({
+      label: l,
+      on: l === this.state.period ? 'on' : '',
+      pick: () => this.setState({ period: l })
+    }));
+
+    const nome = (this.state.name || '').trim();
+    const msg = 'Olá! Sou ' + (nome || '[seu nome]') + ' e gostaria de agendar uma avaliação na Clínica Bank. Interesse: ' + this.state.interest + '. Melhor período: ' + this.state.period + '.';
+    const waHref = 'https://wa.me/5500000000000?text=' + encodeURIComponent(msg);
+
+    return {
+      tabList,
+      active,
+      interests,
+      periods,
+      name: this.state.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      waHref,
+      summary: this.state.interest + ' · ' + this.state.period
+    };
+  }
+}
+</script>
+</body>
+</html>
